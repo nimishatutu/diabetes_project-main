@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Diabetes Predictor</title>
+
+    <style>
+        body {
+            background-color: #FFFBF1;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin: 0;
+            padding: 0;
+        }
+
+        h1 {
+            color: #E36A6A;
+            margin-top: 40px;
+        }
+
+        form {
+            background-color: #FFF2D0;
+            display: inline-block;
+            padding: 30px 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            margin-top: 20px;
+        }
+
+        input {
+            width: 250px;
+            padding: 10px;
+            border: 1px solid #FFB2B2;
+            border-radius: 8px;
+            outline: none;
+            font-size: 14px;
+        }
+
+        input:focus {
+            border-color: #E36A6A;
+            box-shadow: 0 0 5px rgba(227,106,106,0.5);
+        }
+
+        button {
+            background-color: #E36A6A;
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background-color: #FFB2B2;
+            color: #000;
+        }
+
+        h2 {
+            margin-top: 20px;
+            color: #E36A6A;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <h1>Diabetes Prediction System</h1>
+
+    <form action="/predict" method="post">
+
+        <input type="number" step="any" name="Pregnancies" placeholder="Pregnancies" required><br><br>
+        <input type="number" step="any" name="Glucose" placeholder="Glucose" required><br><br>
+        <input type="number" step="any" name="BloodPressure" placeholder="Blood Pressure" required><br><br>
+        <input type="number" step="any" name="SkinThickness" placeholder="Skin Thickness" required><br><br>
+        <input type="number" step="any" name="Insulin" placeholder="Insulin" required><br><br>
+        <input type="number" step="any" name="BMI" placeholder="BMI" required><br><br>
+        <input type="number" step="any" name="DPF" placeholder="Diabetes Pedigree Function" required><br><br>
+        <input type="number" step="any" name="Age" placeholder="Age" required><br><br>
+
+        <button type="submit">Predict</button>
+
+    </form>
+
+    <h2>{{ prediction_text }}</h2>
+
+</body>
+</html>
